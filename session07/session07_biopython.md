@@ -2,6 +2,12 @@
 
 ## Installing and loading the Biopython library
 
+# addend biosw modules to .bashrc
+```bash
+export MODULEPATH=/beegfs/biosw/module
+module use --append /beegfs/biosw/modules/
+```
+
 ```bash
 pip3 install biopython
 ```
@@ -85,7 +91,7 @@ from Bio.SeqIO import parse
 from Bio.SeqRecord import SeqRecord 
 from Bio.Seq import Seq 
 
-file = open("ls_orchid.fasta") 
+file = open("/tmp/sequence.fasta") 
 
 records = parse(file, "fasta")
 
@@ -95,7 +101,6 @@ for record in records:
    print("Description: %s" % record.description) 
    print("Annotations: %s" % record.annotations) 
    print("Sequence Data: %s" % record.seq) 
-   print("Sequence Alphabet: %s" % record.alphabet)
 ```
 
 ### GBK file (GenBank), includes detailed annotations
@@ -104,7 +109,7 @@ from Bio.SeqIO import parse
 from Bio.SeqRecord import SeqRecord 
 from Bio.Seq import Seq 
 
-file = open("ls_orchid.gbk") 
+file = open("/tmp/sequence.gb") 
 
 records = parse(file, "genbank")
 
@@ -114,7 +119,6 @@ for record in records:
    print("Description: %s" % record.description) 
    print("Annotations: %s" % record.annotations) 
    print("Sequence Data: %s" % record.seq) 
-   print("Sequence Alphabet: %s" % record.alphabet)
 ```
 
 
@@ -131,7 +135,7 @@ from Bio.Graphics import GenomeDiagram
 from Bio import SeqIO
 
 # directly read GenBank file
-record = SeqIO.read("NC_005816.gb", "genbank")
+record = SeqIO.read("/tmp/NC_005816.gb", "genbank")
 
 # get a first idea of the file contents
 print(record)
